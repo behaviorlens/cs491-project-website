@@ -55,36 +55,36 @@ function DocumentActions({ doc }) {
   return null;
 }
 
+// e.g. 'documents/report.pdf' -> 'PDF'
+const fileType = (file) => file.split('.').pop().toUpperCase();
+
 function DocumentItem({ doc }) {
   const isAvailable = doc.status === 'available';
-  const date = isAvailable ? doc.submittedDate : doc.dueDate;
+  const details = doc.file ? [fileType(doc.file), doc.size].filter(Boolean).join(' · ') : null;
 
   return (
-    <li className={isAvailable ? styles.item : `${styles.item} ${styles.upcoming}`}>
-      <div className={styles.body}>
-        <h4 className={styles.title}>{doc.title}</h4>
-        <p className={styles.meta}>
-          <span className={`badge ${isAvailable ? 'badge-accent' : 'badge-neutral'}`}>
-            {isAvailable ? 'Available' : 'Upcoming'}
-          </span>
-          {doc.category && <span>{doc.category}</span>}
-          {date && (
+    <li className={isAvailable ? styles.card : `${styles.card} ${styles.upcoming}`}>
+      <FileText className={styles.icon} size={24} aria-hidden="true" />
+      <h3 className={styles.title}>{doc.title}</h3>
+      {isAvailable && details && <p className={styles.details}>{details}</p>}
+      {!isAvailable && (
+        <p className={styles.details}>
+          <span className="badge badge-neutral">Upcoming</span>
+          {doc.dueDate && (
             <span className={styles.date}>
-              {!isAvailable && <CalendarClock size={15} aria-hidden="true" />}
-              {isAvailable ? 'Submitted' : 'Due'} <time dateTime={date}>{formatDate(date)}</time>
+              <CalendarClock size={15} aria-hidden="true" />
+              Due <time dateTime={doc.dueDate}>{formatDate(doc.dueDate)}</time>
             </span>
           )}
         </p>
-        {doc.description && <p className={styles.description}>{doc.description}</p>}
-      </div>
+      )}
+      {doc.description && <p className={styles.description}>{doc.description}</p>}
       {isAvailable && <DocumentActions doc={doc} />}
     </li>
   );
 }
 
 function Documents() {
-  const semesters = [...new Set(documents.map((doc) => doc.semester))];
-
   return (
     <Section id="documents" title="Project Documents">
       {documents.length === 0 ? (
@@ -93,18 +93,11 @@ function Documents() {
           appear here as the project progresses.
         </p>
       ) : (
-        semesters.map((semester) => (
-          <div key={semester} className={styles.semester}>
-            <h3 className={styles.semesterTitle}>{semester}</h3>
-            <ul role="list" className={styles.list}>
-              {documents
-                .filter((doc) => doc.semester === semester)
-                .map((doc) => (
-                  <DocumentItem key={doc.title} doc={doc} />
-                ))}
-            </ul>
-          </div>
-        ))
+        <ul role="list" className={styles.grid}>
+          {documents.map((doc) => (
+            <DocumentItem key={doc.title} doc={doc} />
+          ))}
+        </ul>
       )}
     </Section>
   );

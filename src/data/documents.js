@@ -8,11 +8,12 @@
 //   dueDate        'YYYY-MM-DD', shown for upcoming items
 //   submittedDate  'YYYY-MM-DD', shown for available items
 //   file           Path in public/ without a leading slash, e.g. 'documents/analysis-report.pdf'
+//   size           File size shown on the card, e.g. '158 KB'
 //   url            External URL, used instead of `file`
 //   description    Short description
 //
 // To publish a deliverable: put the PDF in public/documents/, then set its
-// status to 'available' and fill in `file` (and optionally `submittedDate`).
+// status to 'available' and fill in `file` (and optionally `size` and `submittedDate`).
 //
 // Example entries:
 //   {
@@ -30,4 +31,22 @@
 //     submittedDate: '2026-11-20',
 //     file: 'documents/official-deliverable-name.pdf',
 //   },
-export const documents = [];
+export const documents = [
+  {
+    title: 'Project Information Form',
+    semester: 'CS491',
+    category: 'Form',
+    status: 'available',
+    file: 'documents/project-information-form.pdf',
+    size: '158 KB',
+  },
+  {
+    title: 'Assessment of Innovation Form',
+    semester: 'CS491',
+    category: 'Form',
+    status: 'available',
+    submittedDate: '2026-10-21',
+    file: 'documents/assessment-of-innovation-form.pdf',
+    size: '866 KB',
+  },
+];
