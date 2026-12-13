@@ -49,4 +49,12 @@ export const documents = [
     file: 'documents/assessment-of-innovation-form.pdf',
     size: '866 KB',
   },
+  {
+    title: 'Project Specification Document',
+    semester: 'CS491',
+    category: 'Report',
+    status: 'available',
+    file: 'documents/project-specification-document.pdf',
+    size: '997 KB',
+  },
 ];

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { project } from '../data/project';
+import { assetUrl } from '../utils/assetUrl';
 import styles from './Header.module.css';
 
 const navLinks = [
@@ -46,6 +47,7 @@ function Header() {
     <header className={styles.header} onKeyDown={handleKeyDown}>
       <div className={`container ${styles.inner}`}>
         <a className={styles.brand} href="#top" onClick={handleNavClick}>
+          <img className={styles.logo} src={assetUrl('assets/logo.svg')} alt="" />
           {project.name}
         </a>
 
