@@ -1,14 +1,26 @@
+import { Calendar, Check, Clock } from 'lucide-react';
 import { project } from '../data/project';
 import { features } from '../data/features';
 import Section from './Section';
 import styles from './ProjectInfo.module.css';
 
-const featureStatusLabels = {
-  planned: 'Planned',
-  'in-progress': 'In progress',
-  implemented: 'Implemented',
-  future: 'Future work',
+const featureStatuses = {
+  planned: { label: 'Planned', badge: 'badge-neutral', Icon: Calendar },
+  'in-progress': { label: 'In progress', badge: 'badge-progress', Icon: Clock },
+  implemented: { label: 'Done', badge: 'badge-accent', Icon: Check },
+  future: { label: 'Future work', badge: 'badge-neutral' },
 };
+
+function FeatureStatus({ status }) {
+  const { label, badge, Icon } = featureStatuses[status];
+
+  return (
+    <span className={`badge ${badge}`}>
+      {Icon && <Icon size={14} aria-hidden="true" />}
+      {label}
+    </span>
+  );
+}
 
 function ProjectInfo() {
   const { description, objective, research } = project;
@@ -45,11 +57,7 @@ function ProjectInfo() {
                 <span className={styles.featureNumber} aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span
-                  className={`badge ${feature.status === 'implemented' ? 'badge-accent' : 'badge-neutral'}`}
-                >
-                  {featureStatusLabels[feature.status]}
-                </span>
+                <FeatureStatus status={feature.status} />
               </div>
               <h4 className={styles.featureTitle}>{feature.title}</h4>
               <p className={styles.featureText}>{feature.description}</p>

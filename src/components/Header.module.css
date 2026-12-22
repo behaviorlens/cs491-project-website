@@ -50,8 +50,7 @@
 }
 
 .links a:hover {
-  background: var(--color-surface);
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
 }
 
 .toggle {

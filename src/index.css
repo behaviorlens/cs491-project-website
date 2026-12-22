@@ -10,6 +10,8 @@
   --color-accent-hover: #005bb3;
   --color-accent-soft: #e5f1fc;
   --color-neutral-soft: #eceff3;
+  --color-progress: #f59e0b;
+  --color-progress-soft: #fef5e7;
   --color-focus: #0075e3;
 
   /* Typography */
@@ -152,7 +154,12 @@ section[id] {
 
 .badge-accent {
   background: var(--color-accent-soft);
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
+}
+
+.badge-progress {
+  background: var(--color-progress-soft);
+  color: var(--color-progress);
 }
 
 .button {

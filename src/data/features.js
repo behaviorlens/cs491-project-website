@@ -3,27 +3,27 @@
 export const features = [
   {
     title: 'Evidence-Based Task Evaluation',
-    status: 'planned',
+    status: 'implemented',
     description:
-      'BehaviorLens aims to evaluate user task outcomes against predefined success criteria and recorded interaction evidence. Tasks can be classified as successful, unsuccessful, or inconclusive when insufficient evidence is available, with each assessment supported by relevant interaction records.',
+      'BehaviorLens evaluates user task outcomes against predefined success criteria and recorded interaction evidence. Tasks are classified as successful, unsuccessful, or inconclusive when insufficient evidence is available, with each assessment supported by relevant interaction records.',
   },
   {
     title: 'Session-to-Test Generation',
-    status: 'planned',
+    status: 'in-progress',
     description:
       'The platform aims to transform interaction sequences associated with usability issues into executable automated test scenarios using tools such as Playwright. This would help developers reproduce problems, verify fixes, and perform regression testing.',
   },
   {
     title: 'Session Improvement Recommendations',
-    status: 'planned',
+    status: 'in-progress',
     description:
       'For unsuccessful tasks or sessions exhibiting potential usability issues, BehaviorLens aims to analyze recorded interactions and generate actionable recommendations for improving the user experience. These suggestions may address confusing navigation paths, problematic interface elements, unnecessary steps, or other obstacles that prevent users from completing their tasks efficiently.',
   },
   {
     title: 'Team Collaboration',
-    status: 'planned',
+    status: 'implemented',
     description:
-      'BehaviorLens aims to support collaboration by allowing team members to add timestamped notes to recorded sessions, mention other members, and investigate identified usability issues within a shared context.',
+      'BehaviorLens supports collaboration by allowing team members to add timestamped notes to recorded sessions, mention other members, and investigate identified usability issues within a shared context.',
   },
   {
     title: 'Parametric Persona Builder',
@@ -45,7 +45,7 @@ export const features = [
   },
   {
     title: 'Adaptive Persona Calibration',
-    status: 'future',
+    status: 'planned',
     description:
       'In later stages of the project, BehaviorLens may group real users with similar behavior patterns (clustering) and use these patterns to update persona profiles automatically, so that personas better reflect actual user behavior over time.',
   },
