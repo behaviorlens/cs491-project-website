@@ -57,4 +57,20 @@ export const documents = [
     file: 'documents/project-specification-document.pdf',
     size: '997 KB',
   },
+  {
+    title: 'Analysis and Requirement Report',
+    semester: 'CS491',
+    category: 'Report',
+    status: 'available',
+    file: 'documents/analysis-and-requirement-report.pdf',
+    size: '3.3 MB',
+  },
+  {
+    title: 'Project Presentation',
+    semester: 'CS491',
+    category: 'Presentation',
+    status: 'available',
+    file: 'documents/project-presentation.pdf',
+    size: '13 MB',
+  },
 ];

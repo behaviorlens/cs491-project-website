@@ -6,11 +6,11 @@
   --color-text-muted: #4a5566;
   --color-border: #dce2ea;
   --color-rule: #18202c;
-  --color-accent: #1e4b8f;
-  --color-accent-hover: #163a6f;
-  --color-accent-soft: #e7eef8;
+  --color-accent: #0075e3;
+  --color-accent-hover: #005bb3;
+  --color-accent-soft: #e5f1fc;
   --color-neutral-soft: #eceff3;
-  --color-focus: #1e4b8f;
+  --color-focus: #0075e3;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -152,7 +152,7 @@ section[id] {
 
 .badge-accent {
   background: var(--color-accent-soft);
-  color: var(--color-accent);
+  color: var(--color-accent-hover);
 }
 
 .button {
