@@ -1,4 +1,4 @@
-import { CalendarClock, Download, ExternalLink, FileText } from 'lucide-react';
+import { CalendarClock, Download, ExternalLink, FileText, Video } from 'lucide-react';
 import { documents } from '../data/documents';
 import { assetUrl } from '../utils/assetUrl';
 import Section from './Section';
@@ -12,9 +12,14 @@ const formatDate = (isoDate) =>
     year: 'numeric',
   });
 
+// e.g. 'documents/report.pdf' -> 'PDF'
+const fileType = (file) => file.split('.').pop().toUpperCase();
+const isVideo = (doc) => doc.file && fileType(doc.file) === 'MP4';
+
 function DocumentActions({ doc }) {
   if (doc.file) {
     const href = assetUrl(doc.file);
+    const ViewIcon = isVideo(doc) ? Video : FileText;
     return (
       <div className={styles.actions}>
         <a
@@ -24,7 +29,7 @@ function DocumentActions({ doc }) {
           rel="noopener noreferrer"
           aria-label={`View ${doc.title} (opens in a new tab)`}
         >
-          <FileText size={16} aria-hidden="true" />
+          <ViewIcon size={16} aria-hidden="true" />
           View
         </a>
         <a className="button" href={href} download aria-label={`Download ${doc.title}`}>
@@ -55,16 +60,14 @@ function DocumentActions({ doc }) {
   return null;
 }
 
-// e.g. 'documents/report.pdf' -> 'PDF'
-const fileType = (file) => file.split('.').pop().toUpperCase();
-
 function DocumentItem({ doc }) {
+  const Icon = isVideo(doc) ? Video : FileText;
   const isAvailable = doc.status === 'available';
   const details = doc.file ? [fileType(doc.file), doc.size].filter(Boolean).join(' · ') : null;
 
   return (
     <li className={isAvailable ? styles.card : `${styles.card} ${styles.upcoming}`}>
-      <FileText className={styles.icon} size={24} aria-hidden="true" />
+      <Icon className={styles.icon} size={24} aria-hidden="true" />
       <h3 className={styles.title}>{doc.title}</h3>
       {isAvailable && details && <p className={styles.details}>{details}</p>}
       {!isAvailable && (

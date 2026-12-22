@@ -8,7 +8,7 @@
 //   dueDate        'YYYY-MM-DD', shown for upcoming items
 //   submittedDate  'YYYY-MM-DD', shown for available items
 //   file           Path in public/ without a leading slash, e.g. 'documents/analysis-report.pdf'
-//   size           File size shown on the card, e.g. '158 KB'
+//   size           File size shown on the card, e.g. '158 KB' (add the length for videos)
 //   url            External URL, used instead of `file`
 //   description    Short description
 //
@@ -72,5 +72,13 @@ export const documents = [
     status: 'available',
     file: 'documents/project-presentation.pdf',
     size: '13 MB',
+  },
+  {
+    title: 'Product Overview Video',
+    semester: 'CS491',
+    category: 'Video',
+    status: 'available',
+    file: 'documents/product-overview-video.mp4',
+    size: '22 MB · 2 min',
   },
 ];
