@@ -10,6 +10,7 @@
 //   file           Path in public/ without a leading slash, e.g. 'documents/analysis-report.pdf'
 //   size           File size shown on the card, e.g. '158 KB' (add the length for videos)
 //   url            External URL, used instead of `file`
+//   source         Where `url` points, e.g. 'Notion', shown on the card and its button
 //   description    Short description
 //
 // To publish a deliverable: put the PDF in public/documents/, then set its
@@ -80,5 +81,13 @@ export const documents = [
     status: 'available',
     file: 'documents/product-overview-video.mp4',
     size: '22 MB · 2 min',
+  },
+  {
+    title: 'Project Logbook',
+    semester: 'CS491',
+    category: 'Logbook',
+    status: 'available',
+    url: 'https://app.notion.com/p/CS491-Logbook-BehaviorLens-43ddd0e5e13d81d3b788f04271a199aa',
+    source: 'Notion',
   },
 ];

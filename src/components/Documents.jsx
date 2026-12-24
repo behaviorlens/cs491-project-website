@@ -1,4 +1,5 @@
-import { CalendarClock, Download, ExternalLink, FileText, Video } from 'lucide-react';
+import { createElement } from 'react';
+import { CalendarClock, Download, ExternalLink, FileText, NotebookPen, Video } from 'lucide-react';
 import { documents } from '../data/documents';
 import { assetUrl } from '../utils/assetUrl';
 import Section from './Section';
@@ -41,6 +42,7 @@ function DocumentActions({ doc }) {
   }
 
   if (doc.url) {
+    const label = doc.source ? `Open in ${doc.source}` : 'View';
     return (
       <div className={styles.actions}>
         <a
@@ -48,10 +50,10 @@ function DocumentActions({ doc }) {
           href={doc.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`View ${doc.title} (opens in a new tab)`}
+          aria-label={`${label}: ${doc.title} (opens in a new tab)`}
         >
+          {label}
           <ExternalLink size={16} aria-hidden="true" />
-          View
         </a>
       </div>
     );
@@ -60,14 +62,24 @@ function DocumentActions({ doc }) {
   return null;
 }
 
+// The grey line under the title, e.g. 'PDF · 158 KB' or 'Notion page'.
+const getDetails = (doc) => {
+  if (doc.file) return [fileType(doc.file), doc.size].filter(Boolean).join(' · ');
+  return doc.source ? `${doc.source} page` : null;
+};
+
+const getIcon = (doc) => {
+  if (isVideo(doc)) return Video;
+  return doc.source === 'Notion' ? NotebookPen : FileText;
+};
+
 function DocumentItem({ doc }) {
-  const Icon = isVideo(doc) ? Video : FileText;
   const isAvailable = doc.status === 'available';
-  const details = doc.file ? [fileType(doc.file), doc.size].filter(Boolean).join(' · ') : null;
+  const details = getDetails(doc);
 
   return (
     <li className={isAvailable ? styles.card : `${styles.card} ${styles.upcoming}`}>
-      <Icon className={styles.icon} size={24} aria-hidden="true" />
+      {createElement(getIcon(doc), { className: styles.icon, size: 24, 'aria-hidden': true })}
       <h3 className={styles.title}>{doc.title}</h3>
       {isAvailable && details && <p className={styles.details}>{details}</p>}
       {!isAvailable && (
